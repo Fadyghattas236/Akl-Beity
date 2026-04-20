@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* أي تنسيق زيادة عايزه اكتبه تحت السطر ده */
+body {
+  background-color: #f9fafb; /* دي بديل bg-gray-50 بالـ CSS العادي عشان نضمن إنها تشتغل */
+  margin: 0;
+  font-family: sans-serif;
+}
