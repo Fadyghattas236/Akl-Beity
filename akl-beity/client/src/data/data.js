@@ -44,7 +44,7 @@ export const popularDishes = [
     cook: "ست الحبايب",
     rating: 5.0,
     category: "casserole", // طواجن
-    image: "https://images.unsplash.com/photo-1603360946369-dc9bb0258143?q=80&w=500",
+    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=500",
   },
   {
     id: 5,
@@ -71,7 +71,7 @@ export const popularDishes = [
     cook: "أم أحمد",
     rating: 4.8,
     category: "sweets", // حلويات
-    image: "https://images.unsplash.com/photo-1590080876351-941da357fde6?q=80&w=500",
+    image: "https://images.unsplash.com/photo-1546793665-c74683f339c1?q=80&w=500",
   },
   {
     id: 8,
