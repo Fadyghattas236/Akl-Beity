@@ -1,6 +1,8 @@
+/* eslint-disable no-unused-vars */
 import { motion } from "framer-motion";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { EffectCards, Autoplay } from 'swiper/modules';
+import { Link } from 'react-router-dom'; // ضفنا اللينك هنا
 
 // استيراد ستايلات Swiper
 import 'swiper/css';
@@ -19,7 +21,6 @@ const kitchens = [
   { id: 10, name: "حلويات أم علي", specialty: "تورتات وكاب كيك", rating: 4.9, image: "chef-1.png"  },
 ];
 
-// الدالة المعدلة: بتشوف لو اللينك خارجي بتبعته زي ما هو، لو اسم ملف بتجيبه من الـ assets
 const getImageUrl = (imagePath) => {
   if (imagePath.startsWith('http')) {
     return imagePath;
@@ -76,7 +77,6 @@ const Kitchens = () => {
               <SwiperSlide key={kitchen.id} className="rounded-[2.5rem] overflow-hidden shadow-2xl bg-white border-4 border-white">
                 <div className="relative h-[480px] w-full group">
                   <img 
-                    
                     src={getImageUrl(kitchen.image)} 
                     className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
                     alt={kitchen.name}
@@ -93,9 +93,13 @@ const Kitchens = () => {
                     <h4 className="text-3xl font-black text-white mb-2">{kitchen.name}</h4>
                     <p className="text-gray-300 text-sm font-bold mb-6">متخصص في: {kitchen.specialty}</p>
                     
-                    <button className="w-full bg-white text-orange-600 py-4 rounded-2xl font-black text-sm hover:bg-orange-500 hover:text-white transition-all transform active:scale-95 shadow-lg">
+                    {/* التعديل هنا: حولنا الـ button لـ Link */}
+                    <Link 
+                      to={`/kitchen/${kitchen.id}`} 
+                      className="inline-block w-full bg-white text-orange-600 py-4 rounded-2xl font-black text-sm text-center hover:bg-orange-500 hover:text-white transition-all transform active:scale-95 shadow-lg"
+                    >
                       زيارة المطبخ والمنيو
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </SwiperSlide>

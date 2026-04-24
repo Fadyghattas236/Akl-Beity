@@ -1,14 +1,17 @@
 /* eslint-disable react/prop-types */
 import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingCart, Search, UtensilsCrossed, X } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 const Navbar = ({
-  cartCount,
-  setIsCartOpen,
   searchTerm,
   setSearchTerm,
   filteredDishes,
 }) => {
+  // --- التعديل الأساسي هنا: سحب بيانات السلة والدالة اللي بتفتحها ---
+  const { cartItems, setIsCartOpen } = useCart(); 
+  const totalItemsCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+
   return (
     <motion.nav
       initial={{ y: -100 }}
@@ -23,12 +26,11 @@ const Navbar = ({
         <span className="text-2xl font-bold text-gray-800">أكل بيتي</span>
       </div>
 
-      {/* Search Bar - ملاحظة: dir="rtl" عشان التنسيق العربي */}
+      {/* Search Bar */}
       <div
         className="hidden md:flex items-center bg-gray-100 px-4 py-1.5 rounded-full w-1/3 relative group border border-transparent focus-within:border-orange-200 focus-within:bg-white transition-all duration-300"
         dir="rtl"
       >
-        {/* أيقونة البحث على اليمين في البداية */}
         <Search size={18} className="text-gray-400 ml-2" />
 
         <input
@@ -36,11 +38,9 @@ const Navbar = ({
           placeholder="بتدور على أكلة إيه؟"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          // pr-2 للكتابة من اليمين، و pl-10 عشان نسيب مساحة لزرار الـ X على الشمال
           className="bg-transparent pr-2 pl-10 py-2 w-full outline-none text-sm text-gray-700"
         />
 
-        {/* ❌ زرار المسح - منقول لليسار (left-2) عشان ما يغطيش الكتابة العربي */}
         <AnimatePresence>
           {searchTerm && (
             <motion.div
@@ -94,21 +94,21 @@ const Navbar = ({
       {/* Cart & Login */}
       <div className="flex items-center gap-6">
         <motion.div
-          onClick={() => setIsCartOpen(true)}
+          onClick={() => setIsCartOpen(true)} // السطر ده دلوقت بينادي الدالة الموحدة
           className="relative cursor-pointer"
-          key={cartCount} // الـ key ده مهم عشان يخلي الأنيميشن يشتغل كل ما الرقم يتغير
+          key={totalItemsCount} 
           initial={{ scale: 1 }}
-          animate={{ scale: [1, 1.3, 1] }} // تكبر وتصغر بسرعة
+          animate={totalItemsCount > 0 ? { scale: [1, 1.3, 1] } : {}} 
           transition={{ duration: 0.3 }}
         >
           <ShoppingCart className="text-gray-700" />
-          {cartCount > 0 && (
+          {totalItemsCount > 0 && (
             <motion.span
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] px-1.5 rounded-full font-bold border-2 border-white"
             >
-              {cartCount}
+              {totalItemsCount}
             </motion.span>
           )}
         </motion.div>
